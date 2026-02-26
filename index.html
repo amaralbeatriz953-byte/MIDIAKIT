@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mídia Kit Influencer Pro – Feche Parcerias com Autoridade</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EC;
+    --ink: #0F0D0A;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --rust: #C45C2E;
+    --muted: #7A7266;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  .hero {
+    min-height: 100vh; display: grid; place-items: center;
+    padding: 80px 24px 60px; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 760px; text-align: center; animation: fadeUp 0.9s ease both; }
+
+  .eyebrow {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+    border: 1px solid var(--border); padding: 6px 18px; border-radius: 40px; margin-bottom: 36px;
+  }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 900; line-height: 1.1; margin-bottom: 28px; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0 auto 48px; line-height: 1.8; }
+
+  .price-block { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 36px; }
+  .price-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .price-value { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--ink); line-height: 1; }
+  .price-value span { font-size: 1.2rem; vertical-align: top; margin-top: 8px; margin-right: 4px; }
+
+  .cta-btn {
+    display: inline-block; background: var(--ink); color: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none;
+    padding: 18px 48px; border-radius: 4px; transition: background 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .cta-btn::before {
+    content: ''; position: absolute; inset: 0; background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; z-index: 0;
+  }
+  .cta-btn:hover::before { transform: scaleX(1); }
+  .cta-btn:hover { color: var(--ink); }
+  .cta-btn span { position: relative; z-index: 1; }
+  .cta-btn:active { transform: scale(0.98); }
+  .guarantee-note { margin-top: 16px; font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+
+  .divider { width: 60px; height: 1px; background: var(--gold); margin: 0 auto; }
+
+  section { padding: 100px 24px; max-width: 860px; margin: 0 auto; }
+  .section-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: block; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.2; margin-bottom: 24px; letter-spacing: -0.01em; }
+  h2 em { font-style: italic; color: var(--gold); }
+  p { color: var(--muted); margin-bottom: 16px; font-size: 1.02rem; }
+
+  .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; margin-top: 56px; }
+  .problem-item { background: rgba(15,13,10,0.03); border: 1px solid var(--border); padding: 32px 28px; }
+  .problem-item::before { content: '×'; font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--rust); display: block; margin-bottom: 12px; }
+  .problem-item p { font-size: 0.92rem; margin: 0; color: var(--ink); opacity: 0.75; }
+
+  /* PRODUCTS SECTION */
+  .products-section { padding: 100px 24px; max-width: 1000px; margin: 0 auto; }
+  .products-header { text-align: center; margin-bottom: 72px; }
+  .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  @media (max-width: 680px) { .products-grid { grid-template-columns: 1fr; } }
+
+  .product-card { background: #fff; border: 1px solid var(--border); overflow: hidden; }
+  .product-card-header { background: var(--ink); padding: 28px 32px; display: flex; align-items: center; gap: 16px; }
+  .product-number { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--gold); line-height: 1; min-width: 44px; }
+  .product-card-title { color: var(--cream); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
+  .product-card-title strong { display: block; font-size: 1.15rem; font-weight: 700; letter-spacing: 0; text-transform: none; margin-bottom: 2px; }
+  .product-card-body { padding: 36px 32px; }
+  .product-desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 28px; line-height: 1.7; }
+
+  .product-pages { list-style: none; }
+  .product-pages li { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(201,168,76,0.15); font-size: 0.88rem; color: var(--ink); }
+  .product-pages li:last-child { border-bottom: none; }
+  .page-icon { width: 28px; height: 28px; min-width: 28px; border-radius: 50%; background: rgba(201,168,76,0.12); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; color: var(--gold); margin-top: 1px; }
+  .page-info strong { display: block; font-weight: 500; color: var(--ink); margin-bottom: 1px; font-size: 0.9rem; }
+  .page-info span { font-size: 0.8rem; color: var(--muted); }
+
+  /* MOCKUP STRIP */
+  .mockup-strip { background: var(--ink); padding: 80px 24px; text-align: center; overflow: hidden; }
+  .mockup-strip h2 { color: var(--cream); margin-bottom: 8px; }
+
+  .slides-scroll {
+    display: flex; gap: 14px; margin-top: 56px;
+    overflow-x: auto; padding-bottom: 20px;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; scrollbar-color: var(--gold) rgba(255,255,255,0.05);
+    max-width: 960px; margin-left: auto; margin-right: auto;
+    align-items: center;
+  }
+
+  .slide-preview {
+    min-width: 210px; height: 155px; border-radius: 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    scroll-snap-align: start; position: relative; overflow: hidden; flex-shrink: 0;
+    border: 1px solid rgba(201,168,76,0.18);
+  }
+
+  .slide-inner { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px 16px; position: relative; }
+
+  /* MÍDIA KIT SLIDES - visual fiel ao design do PDF */
+  .mk-capa { background: #ECEAE2; }
+  .mk-capa .blob { position: absolute; border-radius: 50%; }
+  .mk-capa .blob-1 { width: 55px; height: 55px; top: -12px; right: -12px; background: #7A8C6A; opacity: 0.45; }
+  .mk-capa .blob-2 { width: 38px; height: 38px; bottom: 8px; left: 4px; background: #9C6A78; opacity: 0.45; }
+  .mk-capa .mk-title { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 900; color: #C4597A; line-height: 1; text-align: center; position: relative; z-index: 1; }
+  .mk-capa .mk-handle { font-size: 0.6rem; color: #3A3A5C; letter-spacing: 0.06em; position: relative; z-index: 1; margin-top: 5px; }
+
+  .mk-sobre { background: #ECEAE2; }
+  .mk-sobre .slide-inner { justify-content: flex-start; padding-top: 12px; }
+  .mk-sobre .flower { position: absolute; top: -5px; left: -5px; font-size: 1.2rem; opacity: 0.4; }
+  .mk-sobre .sobre-name { font-family: 'Playfair Display', serif; font-size: 0.85rem; color: #5A7A5A; margin-bottom: 5px; }
+  .mk-sobre .sobre-avatar { width: 42px; height: 42px; border-radius: 50%; background: #9C6A78; margin-bottom: 6px; border: 2.5px solid #9C6A78; }
+  .mk-sobre .sobre-text { font-size: 0.5rem; color: #5A7A5A; line-height: 1.45; width: 100%; }
+
+  .mk-redes { background: #ECEAE2; }
+  .mk-redes .redes-label { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-family: 'Playfair Display', serif; font-size: 0.72rem; font-weight: 700; color: #5A7A5A; writing-mode: vertical-rl; text-orientation: mixed; letter-spacing: 0.05em; }
+  .mk-redes .redes-right { display: flex; flex-direction: column; align-items: center; gap: 3px; margin-left: 18px; }
+  .mk-redes .plat-pill { font-size: 0.58rem; font-weight: 600; color: #5A7A5A; border: 1.5px solid #7A8C6A; border-radius: 20px; padding: 2px 9px; }
+  .mk-redes .plat-num { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 900; color: #C4597A; line-height: 1; }
+  .mk-redes .plat-sub { font-size: 0.44rem; color: #7A7266; }
+
+  .mk-audiencia { background: #ECEAE2; }
+  .mk-audiencia .aud-title { font-family: 'Playfair Display', serif; font-size: 0.8rem; color: #5A7A5A; margin-bottom: 8px; }
+  .mk-audiencia .aud-row { display: flex; align-items: flex-end; gap: 10px; }
+  .mk-audiencia .bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .mk-audiencia .bar { width: 12px; border-radius: 2px 2px 0 0; background: #3A3A5C; }
+  .mk-audiencia .bar-l { font-size: 0.4rem; color: #7A7266; }
+  .mk-audiencia .pie { width: 42px; height: 42px; border-radius: 50%; background: conic-gradient(#9C6A78 0deg 140deg, #5A7A5A 140deg 226deg, #3A3A5C 226deg 308deg, #d4c9b8 308deg 360deg); }
+
+  .mk-pacotes { background: #ECEAE2; }
+  .mk-pacotes .slide-inner { flex-direction: row; padding: 0; }
+  .mk-pacotes .pkt-left { width: 36%; background: #d0ccc4; display: flex; align-items: center; justify-content: center; padding: 10px; height: 100%; }
+  .mk-pacotes .pkt-left-label { font-size: 0.5rem; color: #5A5050; text-align: center; line-height: 1.4; }
+  .mk-pacotes .pkt-right { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .mk-pacotes .pkg { border: 1px solid #9C6A78; border-radius: 3px; padding: 5px 7px; }
+  .mk-pacotes .pkg-name { font-size: 0.52rem; font-weight: 600; color: #9C6A78; margin-bottom: 2px; }
+  .mk-pacotes .pkg-items { font-size: 0.44rem; color: #5A5050; line-height: 1.5; }
+
+  .mk-contato { background: #ECEAE2; }
+  .mk-contato .cta-text { font-family: 'Playfair Display', serif; font-size: 0.7rem; color: #5A7A5A; text-align: center; line-height: 1.5; margin-bottom: 10px; }
+  .mk-contato .contact-box { border: 1.5px solid #3A3A5C; border-radius: 4px; padding: 7px 12px; }
+  .mk-contato .contact-info { font-size: 0.48rem; color: #3A3A5C; line-height: 1.8; text-align: center; }
+
+  /* EBOOK SLIDES */
+  .eb-slide { background: #F0EDE5; border: 1px solid rgba(15,13,10,0.08) !important; }
+  .eb-slide .top-bar { position: absolute; top: 0; left: 0; right: 0; font-size: 0.4rem; color: #7A7266; letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 9px; border-bottom: 1px solid rgba(15,13,10,0.07); text-align: left; }
+  .eb-slide .bot-bar { position: absolute; bottom: 0; left: 0; right: 0; font-size: 0.38rem; color: #7A7266; padding: 4px 9px; border-top: 1px solid rgba(15,13,10,0.07); text-align: center; }
+  .eb-slide .eb-title { font-family: 'Playfair Display', serif; font-size: 0.92rem; font-weight: 700; color: var(--ink); text-align: center; line-height: 1.2; margin-bottom: 5px; }
+  .eb-slide .eb-italic { font-style: italic; font-weight: 400; font-size: 0.72rem; }
+  .eb-slide .eb-list { list-style: none; width: 100%; margin-top: 6px; }
+  .eb-slide .eb-list li { font-size: 0.5rem; color: var(--ink); opacity: 0.72; padding: 3px 0; border-bottom: 1px solid rgba(15,13,10,0.06); display: flex; gap: 5px; align-items: flex-start; }
+  .eb-slide .eb-list li::before { content: '—'; color: var(--gold); font-size: 0.45rem; flex-shrink: 0; margin-top: 1px; }
+  .eb-slide .big-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--gold); opacity: 0.18; position: absolute; right: 8px; bottom: 12px; }
+
+  .slide-label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(15,13,10,0.62); color: rgba(247,243,236,0.88); font-size: 0.56rem; font-weight: 500; letter-spacing: 0.06em; text-align: center; padding: 5px 8px; }
+
+  .group-pill { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); padding: 5px 12px; border: 1px solid rgba(201,168,76,0.3); border-radius: 20px; white-space: nowrap; align-self: center; flex-shrink: 0; }
+
+  /* FOR WHO */
+  .forwho-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 48px; }
+  @media (max-width: 580px) { .forwho-grid { grid-template-columns: 1fr; } }
+  .forwho-card { padding: 36px 32px; border: 1px solid var(--border); }
+  .forwho-card.yes { background: rgba(201,168,76,0.05); }
+  .forwho-card.no  { background: rgba(196,92,46,0.04); }
+  .forwho-card .tag { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; margin-bottom: 20px; display: block; }
+  .forwho-card.yes .tag { color: var(--gold); }
+  .forwho-card.no  .tag { color: var(--rust); }
+  .forwho-card ul { list-style: none; }
+  .forwho-card ul li { font-size: 0.92rem; color: var(--ink); opacity: 0.8; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .forwho-card ul li:last-child { border-bottom: none; }
+
+  /* CTA FINAL */
+  .cta-final { text-align: center; padding: 120px 24px; background: var(--ink); position: relative; overflow: hidden; }
+  .cta-final::before { content: ''; position: absolute; bottom: -300px; left: 50%; transform: translateX(-50%); width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 65%); pointer-events: none; }
+  .cta-final-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .cta-final h2 { color: var(--cream); font-size: clamp(2rem, 4.5vw, 3.2rem); margin-bottom: 20px; }
+  .cta-final p { color: rgba(247,243,236,0.6); margin-bottom: 48px; }
+  .cta-btn-light { display: inline-block; background: var(--gold); color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; padding: 20px 56px; border-radius: 4px; transition: background 0.2s, transform 0.2s; }
+  .cta-btn-light:hover { background: var(--gold-light); }
+  .cta-btn-light:active { transform: scale(0.98); }
+  .cta-final .guarantee-note { color: rgba(247,243,236,0.4); margin-top: 20px; }
+
+  footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.06); text-align: center; padding: 32px 24px; font-size: 0.78rem; color: rgba(247,243,236,0.3); letter-spacing: 0.04em; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Para microinfluencers que querem ser levados a sério</span>
+    <h1>Marcas não fecham com quem<br>não sabe <em>se apresentar.</em></h1>
+    <p class="hero-sub">O Mídia Kit Influencer Pro é o pacote completo que transforma a sua presença digital em proposta profissional — e abre portas para parcerias reais, independente do tamanho da sua audiência.</p>
+    <div class="price-block">
+      <span class="price-label">Acesso imediato por apenas</span>
+      <div class="price-value"><span>R$</span>37</div>
+    </div>
+    <br>
+    <a href="https://pay.kiwify.com.br/gC5ZJ7t" class="cta-btn"><span>Quero meu Kit agora</span></a>
+    <p class="guarantee-note">Acesso instantâneo · Editável no Canva · Sem mensalidade</p>
+  </div>
+</section>
+
+<div style="max-width:860px;margin:0 auto;padding:0 24px;"><div class="divider"></div></div>
+
+<!-- PROBLEM -->
+<section class="fade-in">
+  <span class="section-label">O problema</span>
+  <h2>Talento não fecha parceria.<br><em>Posicionamento</em> fecha.</h2>
+  <p>Você já mandou mensagem para uma marca e ficou no vácuo? Ou recebeu uma resposta pedindo "mídia kit" — e travou? Não é falta de seguidores. É falta de um material que comunique valor antes mesmo da primeira conversa.</p>
+  <div class="problem-grid">
+    <div class="problem-item"><p>Resposta de marca ignorada porque não tinha material de apresentação</p></div>
+    <div class="problem-item"><p>Proposta enviada no improviso, sem estrutura, sem dados</p></div>
+    <div class="problem-item"><p>Sensação de que só quem tem 100k consegue parceria</p></div>
+    <div class="problem-item"><p>Horas gastas tentando montar algo "do zero" que não ficou profissional</p></div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ RECEBE -->
+<div class="products-section fade-in">
+  <div class="products-header">
+    <span class="section-label" style="display:block;text-align:center;">O que está incluso</span>
+    <h2 style="text-align:center;">Você recebe <em>dois materiais</em><br>prontos para usar hoje.</h2>
+    <p style="text-align:center;max-width:500px;margin:0 auto;">Não é só um template. É um sistema completo: você aprende a estratégia e já sai com o material pronto para enviar para marcas.</p>
+  </div>
+
+  <div class="products-grid">
+    <!-- PRODUTO 1 -->
+    <div class="product-card">
+      <div class="product-card-header">
+        <div class="product-number">01</div>
+        <div class="product-card-title"><strong>Mídia Kit Canva</strong>Modelo editável · 6 slides prontos</div>
+      </div>
+      <div class="product-card-body">
+        <p class="product-desc">Template profissional com tudo que marcas precisam ver: quem você é, seus dados de audiência, onde atua e como fechar negócio com você. Só preencher e enviar.</p>
+        <ul class="product-pages">
+          <li><div class="page-icon">01</div><div class="page-info"><strong>Capa de apresentação</strong><span>Foto + nome + @ — primeira impressão que marca</span></div></li>
+          <li><div class="page-icon">02</div><div class="page-info"><strong>Quem você é</strong><span>Nicho, proposta de valor e diferenciais em destaque</span></div></li>
+          <li><div class="page-icon">03</div><div class="page-info"><strong>Redes e métricas</strong><span>Instagram, TikTok, seguidores, engajamento e alcance</span></div></li>
+          <li><div class="page-icon">04</div><div class="page-info"><strong>Perfil da audiência</strong><span>Gráficos de idade, gênero e localização — o que marcas mais querem ver</span></div></li>
+          <li><div class="page-icon">05</div><div class="page-info"><strong>Pacotes e formatos</strong><span>Tabela com entregáveis: publicações, stories, reels e preços</span></div></li>
+          <li><div class="page-icon">06</div><div class="page-info"><strong>Página de contato</strong><span>CTA direto para a marca fechar negócio com você</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PRODUTO 2 -->
+    <div class="product-card">
+      <div class="product-card-header">
+        <div class="product-number">02</div>
+        <div class="product-card-title"><strong>Guia de Assessoria Digital</strong>E-book estratégico · 10 páginas</div>
+      </div>
+      <div class="product-card-body">
+        <p class="product-desc">O guia que mostra o caminho antes de sair abordando marcas: como definir seu posicionamento, criar publicações que geram resultado e executar um plano de 30 dias.</p>
+        <ul class="product-pages">
+          <li><div class="page-icon">◈</div><div class="page-info"><strong>Definindo seu nicho</strong><span>Exercício prático para encontrar onde você tem mais autoridade</span></div></li>
+          <li><div class="page-icon">◈</div><div class="page-info"><strong>Posicionamento magnético</strong><span>Como ser lembrado pela marca certa, não por qualquer uma</span></div></li>
+          <li><div class="page-icon">◈</div><div class="page-info"><strong>Publicações que geram resultado</strong><span>3 formatos: educativo, autoridade e conversão</span></div></li>
+          <li><div class="page-icon">◈</div><div class="page-info"><strong>Calendário de publicações</strong><span>Cronograma semanal com tema, horário e plataforma</span></div></li>
+          <li><div class="page-icon">◈</div><div class="page-info"><strong>Como conseguir parcerias</strong><span>Plataformas + UGC: como faturar mesmo sem postar no perfil</span></div></li>
+          <li><div class="page-icon">◈</div><div class="page-info"><strong>Plano de ação — 30 dias</strong><span>Do nicho ao primeiro contato com uma marca: passo a passo</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOCKUP VISUAL -->
+<div class="mockup-strip fade-in">
+  <span class="section-label" style="display:inline-block;">Veja por dentro</span>
+  <h2 style="color:var(--cream);">Cada slide já estruturado,<br>pronto para <em>personalizar.</em></h2>
+
+  <div class="slides-scroll">
+    <span class="group-pill">Mídia Kit</span>
+
+    <!-- Slide 1: Capa -->
+    <div class="slide-preview mk-capa">
+      <div class="slide-inner">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="mk-title">MÍDIA<br>KIT</div>
+        <div class="mk-handle">@seunome</div>
+      </div>
+      <div class="slide-label">Capa</div>
+    </div>
+
+    <!-- Slide 2: Sobre -->
+    <div class="slide-preview mk-sobre">
+      <div class="slide-inner">
+        <div class="flower">✿</div>
+        <div class="sobre-name">Olá, eu sou a…</div>
+        <div class="sobre-avatar"></div>
+        <div class="sobre-text">Criadora de conteúdo focada em lifestyle, moda e beleza. Conecto marcas à minha audiência com storytelling natural.</div>
+      </div>
+      <div class="slide-label">Apresentação</div>
+    </div>
+
+    <!-- Slide 3: Redes -->
+    <div class="slide-preview mk-redes">
+      <div class="slide-inner">
+        <div class="redes-label">REDES</div>
+        <div class="redes-right">
+          <div class="plat-pill">INSTAGRAM</div>
+          <div class="plat-num">7K</div>
+          <div class="plat-sub">5.8% engajamento · SP 65%</div>
+          <div class="plat-pill" style="margin-top:5px;">TIKTOK</div>
+          <div class="plat-num">2K</div>
+          <div class="plat-sub">20k impressões/mês</div>
+        </div>
+      </div>
+      <div class="slide-label">Redes & Métricas</div>
+    </div>
+
+    <!-- Slide 4: Audiência -->
+    <div class="slide-preview mk-audiencia">
+      <div class="slide-inner">
+        <div class="aud-title">Quem me acompanha</div>
+        <div class="aud-row">
+          <div class="bar-wrap"><div class="bar" style="height:48px;"></div><div class="bar-l">SP</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:30px;"></div><div class="bar-l">RJ</div></div>
+          <div class="bar-wrap"><div class="bar" style="height:20px;background:#5A7A5A;"></div><div class="bar-l">BA</div></div>
+          <div class="pie"></div>
+        </div>
+      </div>
+      <div class="slide-label">Perfil da Audiência</div>
+    </div>
+
+    <!-- Slide 5: Pacotes -->
+    <div class="slide-preview mk-pacotes">
+      <div class="slide-inner">
+        <div class="pkt-left"><div class="pkt-left-label">Formatos<br>de<br>Entrega</div></div>
+        <div class="pkt-right">
+          <div class="pkg"><div class="pkg-name">Pacote Básico</div><div class="pkg-items">1 post · 3 stories · 1 vídeo · R$X</div></div>
+          <div class="pkg"><div class="pkg-name">Pacote Completo</div><div class="pkg-items">2 posts · 6 stories · 2 reels · R$X</div></div>
+        </div>
+      </div>
+      <div class="slide-label">Pacotes & Preços</div>
+    </div>
+
+    <!-- Slide 6: Contato -->
+    <div class="slide-preview mk-contato">
+      <div class="slide-inner">
+        <div class="cta-text">Vamos juntos<br>promover<br>a sua marca?</div>
+        <div class="contact-box"><div class="contact-info">@seunome<br>(11) 99999-9999<br>contato@email.com</div></div>
+      </div>
+      <div class="slide-label">Contato & CTA</div>
+    </div>
+
+    <span class="group-pill">Guia</span>
+
+    <!-- Slide 7: Capa Ebook -->
+    <div class="slide-preview eb-slide">
+      <div class="slide-inner">
+        <div class="top-bar">Início</div>
+        <div class="eb-title eb-italic">o seu guia de</div>
+        <div class="eb-title">ASSESSORIA<br>DIGITAL</div>
+        <div class="bot-bar">@giulia.assesoriadigital</div>
+      </div>
+      <div class="slide-label">Capa do Guia</div>
+    </div>
+
+    <!-- Slide 8: Nicho -->
+    <div class="slide-preview eb-slide">
+      <div class="slide-inner">
+        <div class="top-bar">Definindo Nicho</div>
+        <div class="eb-title">DEFININDO<br>O SEU NICHO</div>
+        <ul class="eb-list">
+          <li>Algo que você domina</li>
+          <li>Algo que você gosta de falar</li>
+          <li>Algo que marcas pagam</li>
+        </ul>
+        <div class="big-num">01</div>
+        <div class="bot-bar">3</div>
+      </div>
+      <div class="slide-label">Definindo Nicho</div>
+    </div>
+
+    <!-- Slide 9: Posicionamento -->
+    <div class="slide-preview eb-slide">
+      <div class="slide-inner">
+        <div class="top-bar">Posicionamento</div>
+        <div class="eb-title" style="font-style:italic;">POSICIONAMENTO<br>MAGNÉTICO</div>
+        <ul class="eb-list">
+          <li>Para quem você cria?</li>
+          <li>Que problema resolve?</li>
+          <li>Por que seguir você?</li>
+        </ul>
+        <div class="big-num">02</div>
+        <div class="bot-bar">4</div>
+      </div>
+      <div class="slide-label">Posicionamento</div>
+    </div>
+
+    <!-- Slide 10: Plano -->
+    <div class="slide-preview eb-slide">
+      <div class="slide-inner">
+        <div class="top-bar">Ação</div>
+        <div class="eb-title">PLANO DE<br>AÇÃO FINAL</div>
+        <ul class="eb-list">
+          <li>Defina o nicho · se posicione</li>
+          <li>Crie 15 vídeos · calendário</li>
+          <li>Contate marcas · portfólio</li>
+          <li>Crie seu Mídia Kit</li>
+        </ul>
+        <div class="big-num">30</div>
+        <div class="bot-bar">9</div>
+      </div>
+      <div class="slide-label">Plano 30 Dias</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOR WHO -->
+<section class="fade-in">
+  <span class="section-label">Para quem é</span>
+  <h2>Seja honesta antes<br>de <em>comprar.</em></h2>
+  <div class="forwho-grid">
+    <div class="forwho-card yes">
+      <span class="tag">Este produto é para você se…</span>
+      <ul>
+        <li>Você quer começar a fechar parcerias</li>
+        <li>Tem perfil ativo, mesmo com audiência pequena</li>
+        <li>Nunca teve um mídia kit ou o atual não impressiona</li>
+        <li>Quer economizar tempo e sair da paralisia</li>
+      </ul>
+    </div>
+    <div class="forwho-card no">
+      <span class="tag">Não é para você se…</span>
+      <ul>
+        <li>Quer resultado sem personalizar nada</li>
+        <li>Procura alguém para fazer tudo por você</li>
+        <li>Não tem presença digital ativa em nenhuma plataforma</li>
+        <li>Espera que um template substitua estratégia</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-final">
+  <div class="cta-final-inner">
+    <span class="eyebrow" style="color:var(--gold);border-color:rgba(201,168,76,0.3);">Decisão simples</span>
+    <h2>Você pode continuar<br>esperando a hora certa.<br>Ou agir com <em>R$37.</em></h2>
+    <p>Mídia Kit editável no Canva + Guia de Assessoria Digital — dois materiais, acesso imediato, resultado real.</p>
+    <a href="https://pay.kiwify.com.br/gC5ZJ7t" class="cta-btn-light">Quero meu Kit agora</a>
+    <p class="guarantee-note">Pagamento seguro · Acesso instantâneo após a compra</p>
+  </div>
+</div>
+
+<footer>© 2026 · Mídia Kit Influencer Pro · Todos os direitos reservados</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
